@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayan Das | Technical Support Engineer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    header, footer {
+      background: #111;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+    header img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid #00ffff;
+      margin-top: 10px;
+      object-fit: cover;
+    }
+    section {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      background: rgba(20,20,20,0.85);
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      z-index: 2;
+      position: relative;
+    }
+    h1, h2 {
+      color: #00ffff;
+    }
+    .skills span {
+      display: inline-block;
+      margin: 0.2rem;
+      padding: 0.3rem 0.6rem;
+      background: #222;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      transition: background 0.3s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .skills span:hover {
+      background: #00ffff;
+      color: #000;
+      transform: scale(1.1);
+    }
+    a {
+      color: #00ffff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #ff00ff;
+      text-decoration: underline;
+    }
+    canvas#spiderCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: #0a0a0a;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="spiderCanvas"></canvas>
+  <header>
+    <h1>Sayan Das</h1>
+    <p>Technical Support Engineer</p>
+    <img src="your-photo.jpg" alt="Your Photo" />
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>I enjoy working in small focused teams (4–5 people) toward clear targets and timelines. I prefer hybrid work and deliver tasks with thorough documentation. I'm adaptable, collaborative, and committed to meeting deadlines while maintaining quality.</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <span>Windows Server</span><span>Active Directory</span><span>DNS/DHCP</span><span>Networking</span><span>Firewalls</span>
+      <span>PowerShell</span><span>Linux Basics</span><span>Endpoint Management</span><span>Troubleshooting</span>
+      <span>Cybersecurity</span><span>Ticketing/ITIL</span><span>Scripting</span><span>Storage</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <h3>Techridge — Technical Support Engineer <small>(Feb 2025 — Present)</small></h3>
+    <ul>
+      <li>Handle L1/L2 support tickets across Windows and networking stack, consistently meeting SLA targets.</li>
+      <li>Administer Active Directory tasks including user/group lifecycle, GPO troubleshooting, and DNS/DHCP support.</li>
+      <li>Automated repetitive tasks using PowerShell, reducing manual effort and average resolution time.</li>
+      <li>Prepared clear runbooks and documentation for common incidents and onboarding procedures.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <h3>Advanced Secure Authentication: Face & Gesture Recognition <small>(2025)</small></h3>
+    <p>Prototype combining face recognition with gesture-based liveness checks to mitigate spoofing. Built with Python, OpenCV, Flask, and SQLite.</p>
+
+    <h3>Home Lab: AD + DNS + DHCP <small>(2024–2025)</small></h3>
+    <p>Deployed a Windows domain with DNS/DHCP and GPOs in a virtualized lab to simulate enterprise admin tasks.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <p>Details available on <a href="https://www.linkedin.com/in/random-exe-a166b5293/" target="_blank">LinkedIn</a>.</p>
+  </section>
+
+  <section>
+    <h2>Interests</h2>
+    <p>Ethical Hacking, Calisthenics, Cooking, Reading, Guitar</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>GitHub: <a href="https://github.com/jackrandom41" target="_blank">jackrandom41</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/random-exe-a166b5293/" target="_blank">random-exe</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Sayan Das. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('spiderCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const mouse = { x: null, y: null };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = 2;
+        this.baseX = x;
+        this.baseY = y;
+        this.density = (Math.random() * 30) + 1;
+        this.vx = (Math.random() - 0.5) * 1.5;
+        this.vy = (Math.random() - 0.5) * 1.5;
+      }
+      draw() {
+        ctx.fillStyle = '#00ffff';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+    }
+
+    function init() {
+      particles = [];
+      for (let i = 0; i < 100; i++) {
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height;
+        particles.push(new Particle(x, y));
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particles.length; a++) {
+        for (let b = a; b < particles.length; b++) {
+          let dx = particles[a].x - particles[b].x;
+          let dy = particles[a].y - particles[b].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.strokeStyle = 'rgba(0,255,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      connect();
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    });
+  </script>
+</body>
+</html>
